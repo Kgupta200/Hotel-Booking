@@ -3,6 +3,7 @@ import 'dotenv/config'
 import cors from "cors"
 import connectDB from "./configs/db.js"
 import { clerkMiddleware } from '@clerk/express'
+import bodyParser from "body-parser";
 import clerkWebhooks from './controllers/clerkWebhooks.js'
 
 connectDB()
@@ -18,7 +19,7 @@ app.use(clerkMiddleware())
 const port= process.env.PORT || 3000;
 
 // api listen to clerk webhooks
-app.use("/api/clerk" ,clerkWebhooks);
+app.use("/api/clerk", bodyParser.raw({ type: "application/json" }), clerkWebhooks);
 
 app.listen(port,()=>{
     console.log(`app is listening on port ${port}`);
