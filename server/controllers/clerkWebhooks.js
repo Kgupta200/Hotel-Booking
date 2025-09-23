@@ -8,14 +8,15 @@ const clerkWebhooks= async (req,res)=> {
         const whook=new Webhook(process.env.CLERK_WEBHOOK_SECRET)
 
         //getting headers
-        const header = {
+        const headers = {
             "svix-id": req.headers["svix-id"],
-            "svix-timestamp" : req.headers["svix-id"],
-            "svix-signature" : req.headers["svix-signature"],
+            "svix-timestamp": req.headers["svix-timestamp"],
+            "svix-signature": req.headers["svix-signature"],
         };
 
+
         // verifying headers
-        await whook.verify(JSON.stringify(req.body),headers)
+        await whook.verify(JSON.stringify(req.body),headers);
 
         //getting data from request body
         const {data,type} =req.body

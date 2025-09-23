@@ -15,7 +15,7 @@ app.use(cors()) // allow the frontend to connect with backend  enable cross orig
 app.use(express.json())
 app.use(clerkMiddleware())
 
-const port= process.env.port || 3000;
+const port= process.env.PORT || 3000;
 
 // api listen to clerk webhooks
 app.use("/api/clerk" ,clerkWebhooks);

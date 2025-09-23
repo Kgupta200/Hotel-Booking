@@ -9,7 +9,7 @@ const userSchema= mongoose.Schema({
     role: {type : String ,enum : ["user", "hotelOwner"], default : "user"},
     recentearchCities: [{type : String ,required : true}],
 
-},{timesstamps:true}
+},{timestamps:true}
 );
 
 const User =mongoose.model("User", userSchema);
